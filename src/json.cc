@@ -2039,6 +2039,9 @@ Parses a string after opening quotes (\p ") where read.
 
 @post The character after the closing quote \p " is the current character @ref
       current_. Whitespace is skipped.
+
+@todo Unicode escapes such as \uxxxx are missing - see
+      https://github.com/nlohmann/json/issues/12
 */
 std::string json::parser::parseString()
 {
@@ -2105,7 +2108,6 @@ std::string json::parser::parseString()
             if (currentChar == '"')
             {
                 // currentChar is a quote, so we found the end of the string
-
 
                 // set pos_ behind the trailing quote
                 pos_++;
